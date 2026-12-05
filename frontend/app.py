@@ -22,6 +22,16 @@ st.set_page_config(
 
 
 # ---------------------------------------------------------
+# Display helper
+# ---------------------------------------------------------
+
+def show_text(text):
+    """Display text as Markdown, escaping "$" so amounts such as "$19 adult, $10 child"
+    are shown as prices instead of being rendered as a maths formula."""
+    st.markdown(text.replace("$", "\\$"))
+
+
+# ---------------------------------------------------------
 # Sidebar  -  Model parameters
 # ---------------------------------------------------------
 
@@ -33,7 +43,7 @@ with st.sidebar:
         "k (chunks to retrieve)",
         min_value=1,
         max_value=10,
-        value=4,
+        value=4,    # same k as chosen in evaluation
         help="Number of relevant chunks fetched from the vector store."
     )
 
@@ -125,18 +135,18 @@ if st.button("Submit", type="primary"):
                 if response_type == "Answer only":
 
                     st.subheader("Answer")
-                    st.write(result["answer"])
+                    show_text(result["answer"])
 
                 # -- Answer + Relevant Chunks -------------------
                 else:
 
                     st.subheader("Answer")
-                    st.write(result["answer"])
+                    show_text(result["answer"])
 
                     st.subheader("Relevant Chunks")
                     for i, chunk in enumerate(result["relevant_chunks"], start=1):
                         with st.expander(f"Chunk {i}"):
-                            st.write(chunk)
+                            show_text(chunk)
 
             else:
                 st.error(

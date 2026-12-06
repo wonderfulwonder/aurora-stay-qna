@@ -12,7 +12,6 @@ from rag_utils import retrieve, rag
 # Configuration
 # ---------------------------------------------------------
 
-#EMBED_MODEL = "HarishMaths/Hotel-Policy-Embedding"
 EMBED_MODEL = "BAAI/bge-base-en-v1.5"   # must match the model that built the saved FAISS index
 VECTORSTORE_PATH = "faiss_index"
 
